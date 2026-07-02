@@ -3184,7 +3184,6 @@ body[class*="dark"] #aboutBtn { color: #f3f3f3; }
   
 </body>
 <script>
-  //import { LocalNotifications } from '@capacitor/local-notifications';
 // File: script.js
 // ==========================================
 // PART 1: LITURGICAL ENGINE & CONFIGURATION
@@ -3230,13 +3229,25 @@ class LiturgicalEngine {
     let corpusChristi = LIT_CONFIG.transferCorpusChristiToSunday ? addDays(easter, 63) : addDays(easter, 60);
     let sacredHeart = addDays(corpusChristi, LIT_CONFIG.transferCorpusChristiToSunday ? 5 : 8);
     let christKing = addDays(advent1, -7);
+    
+    // Moveable Feasts
+    let maryMotherChurch = addDays(pentecost, 1); // Monday after Pentecost
+    let immaculateHeart = (() => {
+      const dayOfSacredHeart = sacredHeart.getDay();
+      const daysUntilSaturday = (6 - dayOfSacredHeart + 7) % 7 || 7; // Saturday is day 6, 0 means next Saturday
+      return addDays(sacredHeart, daysUntilSaturday);
+    })();
 
-    const anchors = { easter, ashWed, pentecost, advent1, christmas, epiphany, baptism, ascension, corpusChristi, sacredHeart, christKing, holyTrinity: addDays(easter, 56), palmSunday: addDays(easter, -7), goodFriday: addDays(easter, -2), divineMercy: addDays(easter, 7) };
+    const anchors = { easter, ashWed, pentecost, advent1, christmas, epiphany, baptism, ascension, corpusChristi, sacredHeart, christKing, maryMotherChurch, immaculateHeart, holyTrinity: addDays(easter, 56), palmSunday: addDays(easter, -7), goodFriday: addDays(easter, -2), divineMercy: addDays(easter, 7) };
     this.cache[year] = anchors;
     return anchors;
   }
 
   getPrecedence(date, anchors, fixedFeast) {
+    // If anchors not provided, calculate them
+    if (!anchors) {
+      anchors = this.getAnchors(date.getFullYear());
+    }
     const dt = stripTime(date).getTime(), weekday = date.getDay();
 
     // 1. Highest Rank (Triduum & Major Solemnities)
@@ -3284,7 +3295,7 @@ class LiturgicalEngine {
       info_sw: "Kushuka kwa Roho Mtakatifu juu ya Mitume na kuzaliwa kwa Kanisa."
     };
     if (dt === anchors.corpusChristi.getTime()) return {
-      name_en: "Corpus Christi", name_sw: "Mwili na Damu ya Yesu Kristo", color: "White", season: "ordinary",
+      name_en: "Corpus Christi", name_sw: "Mwili na Damu ya Yesu Kristo", color: "White", season: "easter",
       info_en: "The Solemnity of the Most Holy Body and Blood of Christ.",
       info_sw: "Sikukuu ya Mwili na Damu Takatifu ya Kristo."
     };
@@ -3309,17 +3320,27 @@ class LiturgicalEngine {
       info_sw: "Kuadhimisha huruma ya Mungu isiyo na mwisho kama ilivyofunuliwa kwa Mtakatifu Faustina."
     };
     if (dt === anchors.holyTrinity.getTime()) return {
-      name_en: "Holy Trinity", name_sw: "Utatu Mtakatifu", color: "White", season: "ordinary",
+      name_en: "Holy Trinity", name_sw: "Utatu Mtakatifu", color: "White", season: "easter",
       info_en: "Solemnity of the Father, Son, and Holy Spirit.",
       info_sw: "Sikukuu ya Mungu Mmoja katika nafsi tatu: Baba, Mwana, na Roho Mtakatifu."
     };
     if (dt === anchors.sacredHeart.getTime()) return {
-      name_en: "Sacred Heart", name_sw: "Moyo Mtakatifu wa Yesu", color: "White", season: "ordinary",
+      name_en: "Sacred Heart", name_sw: "Moyo Mtakatifu wa Yesu", color: "White", season: "easter",
       info_en: "The feast of the love of Jesus for humanity symbolized by His heart.",
       info_sw: "Sikukuu ya upendo wa Yesu kwa wanadamu unaoonyeshwa na Moyo wake."
     };
+    if (dt === anchors.maryMotherChurch.getTime()) return {
+      name_en: "Mary, Mother of the Church", name_sw: "Bikira Maria, Mama wa Kanisa", color: "White", season: "easter",
+      info_en: "Celebrates Mary as Mother of the Church, interceding for all believers on their spiritual journey. Observed on Monday after Pentecost.",
+      info_sw: "Inadhimisha Maria kama Mama wa Kanisa, akiwaombea waamini wote katika safari yao ya kiroho. Inasherehekewa Jumatatu baada ya Pentekoste."
+    };
+    if (dt === anchors.immaculateHeart.getTime()) return {
+      name_en: "Immaculate Heart of Mary", name_sw: "Moyo Safi wa Bikira Maria", color: "White", season: "easter",
+      info_en: "Celebrates the Immaculate Heart of Mary, symbolizing her pure love and maternal care for the Church. Observed on Saturday after the Solemnity of the Sacred Heart.",
+      info_sw: "Inaadhimisha Moyo Safi wa Maria, alama ya upendo wake wa kiroho na huduma yake kwa Kanisa. Inasherehekewa Jumamosi baada ya Sikukuu ya Moyo Mtakatifu."
+    };
     if (dt === anchors.christKing.getTime()) return {
-      name_en: "Christ the King", name_sw: "Kristo Mfalme", color: "White", season: "ordinary",
+      name_en: "Christ the King", name_sw: "Kristo Mfalme", color: "White", season: "easter",
       info_en: "The final Sunday of the Liturgical year, celebrating Christ as the Lord of all creation.",
       info_sw: "Jumapili ya mwisho ya mwaka wa Kanisa, inayomwadhimisha Kristo kama Bwana wa viumbe vyote."
     };
@@ -3492,7 +3513,11 @@ class LiturgicalEngine {
     if (date.getTime() <= anchors.ashWed.getTime()) {
       return 1 + Math.floor(dayDiff(date, anchors.baptism) / 7);
     } else {
-      return 33 - Math.floor(dayDiff(anchors.christKing, date) / 7);
+      // Use the preceding Sunday for week numbering so weekdays
+      // are grouped with the Sunday that starts their liturgical week
+      const dayOfWeek = date.getDay();
+      const precedingSunday = addDays(date, -dayOfWeek);
+      return 34 - Math.floor(dayDiff(anchors.christKing, precedingSunday) / 7);
     }
   }
   getOrdinarySundayName(date, anchors, lang) {
@@ -3785,6 +3810,13 @@ const LIT_FIXED_DATA = {
     info_en: "The Uganda Martyrs (1885-1887). Charles Lwanga protected the royal pages from the King's immorality. 22 Catholic converts were burned alive for refusing to renounce their faith.",
     info_sw: "Wafiadini wa Uganda. Karoli Lwanga aliwalinda vijana wa mfalme dhidi ya uchafu. Wakatoliki 22 walichomwa moto kwa kukataa kukana imani yao."
   },
+  "6-5": {
+    name_en: "St. Boniface",
+    name_sw: "Kumbukumbu ya Mt. Bonifasi",
+    rank: 60, color: "Red", season: "ordinary",
+    info_en: "The 'Apostle of Germany.' An English missionary and martyr who evangelized Germany and was beheaded by pagans.",
+    info_sw: "Mtume wa Ujerumani.' Mmisionari Mingleza aliyehubiri Ujerumani na kuuawa shahidi."
+  },
   "6-11": {
     name_en: "St. Barnabas, Apostle",
     name_sw: "Mt. Barnaba, Mtume",
@@ -3887,6 +3919,13 @@ const LIT_FIXED_DATA = {
   },
 
   // ==================== AUGUST ====================
+  "8-1": {
+    name_en: "St. Alphonsus Liguori",
+    name_sw: "Kumbukumbu ya Mt. Alfonsi Maria wa Liguori",
+    rank: 40, color: "White", season: "ordinary",
+    info_en: "Bishop and Doctor of the Church. Known for his pastoral approach to confession and moral theology.",
+    info_sw: "Askofu na Mwalimu wa Kanisa. Anajulikana kwa njia yake ya karimu ya kuusambazia dhambi."
+  },
   "8-4": {
     name_en: "St. John Vianney",
     name_sw: "Mt. Yohane Vianney, Padri",
@@ -3909,7 +3948,7 @@ const LIT_FIXED_DATA = {
     info_sw: "Mwanzilishi wa Wadominiko. Alipambana na uzushi kupitia mahubiri na Rozari. Mapokeo yanasema Maria alimpa Rozari."
   },
   "8-10": {
-    name_en: "St. Lawrence, Deacon",
+    name_en: "St. Lawrence, Deacon and Martyr",
     name_sw: "Sikukuu ya Mt. Laurenti, Shemasi na Shahidi",
     rank: 60, color: "Red", season: "ordinary",
     info_en: "A deacon of Rome. When ordered to hand over the Church's treasures, he brought the poor and sick. He was martyred on a gridiron, famously joking, 'Turn me over, I'm done on this side.'",
@@ -4002,6 +4041,13 @@ const LIT_FIXED_DATA = {
   },
 
   // ==================== SEPTEMBER ====================
+  "9-3": {
+    name_en: "St. Gregory the Great, Pope",
+    name_sw: "Kumbukumbu ya Mt. Gregori Mkuu, Papa na Daktari wa Kanisa",
+    rank: 40, color: "White", season: "ordinary",
+    info_en: "Pope and Doctor of the Church. He established the Gregorian chant and reformed the liturgy.",
+    info_sw: "Papa na Mwalimu wa Kanisa. Alianzisha wimbo wa Gregori na kurekebisha liturujia."
+  },
   "9-5": {
     name_en: "St. Teresa of Calcutta",
     name_sw: "Mt. Teresa wa Kalkuta",
@@ -4044,6 +4090,20 @@ const LIT_FIXED_DATA = {
     info_en: "Commemorates the seven sorrows of Mary, especially her suffering beneath the Cross. As the Sorrowful Mother (Mater Dolorosa), she shares in Christ's redemptive suffering.",
     info_sw: "Inakumbuka mateso saba ya Maria, hasa chini ya Msalaba. Kama Mama wa Mateso, anashiriki katika mateso ya ukombozi ya Kristo."
   },
+  "9-16": {
+    name_en: "Sts. Cornelius and Cyprian",
+    name_sw: "Kumbukumbu ya Wat. Korneli , Papa na Mt. Sipriano , Askofu na Shahidi",
+    rank: 40, color: "Red", season: "ordinary",
+    info_en: "Pope Cornelius and Bishop Cyprian, both martyrs. They died for their faith during times of persecution.",
+    info_sw: "Papa Korneli na Askofu Sipriano, wote waliuawa shahidi kwa imani."
+  },
+  "9-20": {
+    name_en: "Sts. Andrew Kim and Paul Chong",
+    name_sw: "Kumbukumbu ya Wat. Andrea Kim Padre, Paulo  Chong na Wenzake Mashahidi",
+    rank: 40, color: "Red", season: "ordinary",
+    info_en: "Korean martyrs. They were part of the first Christian community in Korea and died for their faith.",
+    info_sw: "Wafiadini wa Korio. Walikufa kwa ajili ya imani yao."
+  },
   "9-21": {
     name_en: "St. Matthew, Evangelist",
     name_sw: "Sikukuu ya Mt. Mathayo, Mtume na Mwinjili",
@@ -4053,7 +4113,7 @@ const LIT_FIXED_DATA = {
   },
   "9-23": {
     name_en: "St. Pius of Pietrelcina (Padre Pio)",
-    name_sw: "Mt. Pio wa Pietrelcina",
+    name_sw: "Mt. Pio wa Pietrelcina, Padre",
     rank: 60, color: "White", season: "ordinary",
     info_en: "Italian Capuchin priest who bore the Stigmata (wounds of Christ) for 50 years. Famous for his gifts of reading souls in confession, healing, and bi-location.",
     info_sw: "Padri Mkapuchini aliyekuwa na Stigmata (majeraha ya Kristo) kwa miaka 50. Maarufu kwa karama ya kusoma roho katika maungamo na uponyaji."
@@ -4066,11 +4126,11 @@ const LIT_FIXED_DATA = {
     info_sw: "Mtume wa upendo. Alijitolea kuhudumia maskini na kuanzisha mashirika ya kuwatunza. Alifundisha kuwa lazima tuwahudumie maskini 'kwa upole na upendo.'"
   },
   "9-29": {
-    name_en: "Sts. Michael, Gabriel, Raphael",
-    name_sw: "Sikukuu ya Malaika Wakuu",
+    name_en: "Archangels Michael, Gabriel, and Raphael",
+    name_sw: "Sikukuu ya Malaika Wakuu Gabriel, Mikaeli na Rafaeli",
     rank: 60, color: "White", season: "ordinary",
-    info_en: "The three Archangels: Michael ('Who is like God?' - Protector), Gabriel ('Strength of God' - Messenger), and Raphael ('God Heals' - Healer/Guide).",
-    info_sw: "Malaika Wakuu watatu: Mikaeli ('Nani kama Mungu?' - Mlinzi), Gabrieli ('Nguvu ya Mungu' - Mjumbe), na Rafaeli ('Mungu Anaponya' - Mponyaji)."
+    info_en: "The three Archangels representing divine protection, messages, and healing.",
+    info_sw: "Malaika Wakuu watatu unaowakilisha ulinzi, ujumbe, na uponyaji wa kimungu."
   },
   "9-30": {
     name_en: "St. Jerome",
@@ -4144,6 +4204,13 @@ const LIT_FIXED_DATA = {
     info_en: "Physician and companion of Paul. Author of the Gospel of Luke and Acts. He emphasizes God's mercy, the role of women, and the poor. Patron of doctors and artists.",
     info_sw: "Tabibu na mwandani wa Paulo. Mwandishi wa Injili ya Luka na Matendo. Anasisitiza huruma ya Mungu, nafasi ya wanawake, na maskini. Msimamizi wa madaktari."
   },
+  "10-19": {
+    name_en: "St. John de Brébeuf and Isaac Jogues",
+    name_sw: "Kumbukumbu ya Watakatifu John de Brébeuf na Isaac Jogues , Mapadre na Wafiadini",
+    rank: 40, color: "Red", season: "ordinary",
+    info_en: "Jesuit missionaries and martyrs. They were killed while serving among Native Americans.",
+    info_sw: "Wamisionari Mjesuiti na wafiadini. Waliuawa wakitumikia Wamaasai."
+  },
   "10-20": {
     name_en: "Bl. Daudi Okelo and Jildo Irwa",
     name_sw: "Wenye Heri Daudi Okelo na Jildo Irwa",
@@ -4216,6 +4283,13 @@ const LIT_FIXED_DATA = {
     info_en: "A Roman soldier who cut his cloak in half to share with a cold beggar (who was Christ). He later became a monk and Bishop, spreading Christianity in France.",
     info_sw: "Askari aliyekata joho lake nusu kumpa ombaomba (aliyekuwa Kristo). Baadaye akawa mmonaki na Askofu, akieneza Ukristo Ufaransa."
   },
+  "11-12": {
+    name_en: "St. Josaphat",
+    name_sw: "Kumbukumbu ya Mt. Josefati,  Askofu na Shahidi",
+    rank: 40, color: "Red", season: "ordinary",
+    info_en: "Bishop and martyr. He worked to reconcile Eastern and Western churches.",
+    info_sw: "Askofu na shahidi aliyefanya kazi kuunganisha Kanisa la Mashariki na Magharibi."
+  },
   "11-17": {
     name_en: "St. Elizabeth of Hungary",
     name_sw: "Mt. Elisabeth wa Hungaria",
@@ -4236,6 +4310,20 @@ const LIT_FIXED_DATA = {
     rank: 40, color: "Red", season: "ordinary",
     info_en: "Roman martyr who vowed virginity to God. Legend says she 'sang in her heart to the Lord' during her wedding. Patroness of musicians and church music.",
     info_sw: "Shahidi wa Roma aliyeweka nadhiri ya ubikira. Alimwimbia Mungu moyoni mwake wakati wa harusi yake. Msimamizi wa wanamuziki."
+  },
+  "11-13": {
+    name_en: "St. Frances Xavier Cabrini",
+    name_sw: "Kumbukukumbu ya Mt. Fransisco Xavier Cabrini, Bikira,",
+    rank: 40, color: "White", season: "ordinary",
+    info_en: "Italian American nun who founded the Missionary Sisters of the Sacred Heart.",
+    info_sw: "Sista aliyeanzisha Wasista Wamissionari wa Moyo wa Kristo."
+  },
+  "11-21": {
+    name_en: "Presentation of the B.V. Mary",
+    name_sw: "Kumbukumbo ya Kutolewa kwa Bikira Maria",
+    rank: 40, color: "White", season: "ordinary",
+    info_en: "Commemorates the dedication of Mary to God from her childhood.",
+    info_sw: "Inakumbuka kutolewa kwa Maria kwa Mungu tangu utoto wake."
   },
   "11-25": {
     name_en: "St. Catherine of Alexandria",
@@ -4343,7 +4431,7 @@ const LIT_FIXED_DATA = {
     rank: 60, color: "Red", season: "Christmas",
     info_en: "The male children of Bethlehem killed by King Herod in his attempt to kill the infant Jesus. They are considered martyrs who died not for Christ, but in place of Him.",
     info_sw: "Watoto wa kiume wa Bethlehemu waliouawa na Herode akitaka kumuua Yesu. Ni wafiadini waliokufa badala ya Kristo."
-  }
+  },
 };
 
 // ==========================================
@@ -5275,5 +5363,388 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 });
+
+/* ═══════════════════════════════════════════════════════════════
+   DAILY READINGS SYSTEM — GLOBAL SCOPE
+   (Outside DOMContentLoaded so it's accessible to all scripts)
+   ═══════════════════════════════════════════════════════════════ */
+
+// Global variables for readings system
+let liturgicalDatabase = null;
+let currentReadingsDate = new Date();
+let readingsCache = {};
+
+// === HELPER: Get Liturgical Year ===
+function getLiturgicalYear(date) {
+  const engine = new LiturgicalEngine();
+  const anchors = engine.getAnchors(date.getFullYear());
+  return (date.getTime() >= anchors.advent1.getTime()) ? date.getFullYear() + 1 : date.getFullYear();
+}
+
+// === HELPER: Get Sunday Cycle (A, B, or C) ===
+function getSundayCycle(year) {
+  return ["C", "A", "B"][year % 3];
+}
+
+// === HELPER: Get Weekday Cycle (I or II) ===
+function getWeekdayCycle(year) {
+  return (year % 2 === 0) ? "II" : "I";
+}
+
+// === MAIN: Find readings from database ===
+function findReadingInDatabase(targetTitle, date, targetCycle) {
+  if (!liturgicalDatabase) {
+    console.warn('[Readings System] No database loaded');
+    return null;
+  }
+
+  const searchString = targetTitle.toLowerCase().trim();
+  
+  if (!searchString) {
+    console.warn('[Readings System] Empty search string for', targetTitle);
+    return null;
+  }
+
+  console.log(`[Readings System] Searching for: "${targetTitle}" (${targetCycle})`);
+
+  // Helper function: recursively search through a node
+  function searchTree(node, depth = 0, path = '') {
+    if (!node || typeof node !== 'object') return null;
+
+    // Check if this node has a title (leaf node)
+    if (node.title) {
+      const nodeTitle = (node.title || "").toLowerCase();
+      // Exact match or close match
+      if (nodeTitle.includes(searchString) || searchString.includes(nodeTitle)) {
+        // Check if readings exist
+        if (node.readings && Array.isArray(node.readings) && node.readings.length > 0) {
+          console.log(`[Readings System] ✓ Found at ${path}: "${node.title}" with ${node.readings.length} reading(s)`);
+          return node;
+        }
+      }
+    }
+
+    // Recursively search through object keys
+    for (let key in node) {
+      if (key === 'readings' || key === 'title' || key === 'reference' || key === 'text' || key === 'url') {
+        continue; // Skip data fields
+      }
+
+      if (typeof node[key] === 'object' && node[key] !== null) {
+        // Check if this is a cycle level (I, II, A, B, C, fixed)
+        const isCycleKey = ['I', 'II', 'A', 'B', 'C', 'fixed'].includes(key);
+
+        // Only search relevant cycles
+        if (isCycleKey) {
+          if (key === targetCycle || key === 'fixed') {
+            const result = searchTree(node[key], depth + 1, path + '/' + key);
+            if (result) return result;
+          }
+        } else {
+          // Search other branches
+          const result = searchTree(node[key], depth + 1, path + '/' + key);
+          if (result) return result;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  // Special handling for major feasts FIRST before generic search
+  if (searchString.includes('noeli') || searchString.includes('krismasi')) {
+    // Christmas: try "SHEREHE YA KUZALIWA BWANA"
+    const christmasPath = liturgicalDatabase.temporal_cycle?.christmas?.['01-nativity'];
+    if (christmasPath && christmasPath.fixed?.fixed?.readings) {
+      console.log('[Readings System] ✓ Found Christmas reading');
+      return christmasPath.fixed.fixed.readings;
+    }
+  }
+
+  // Epiphany handling (Epifania, Tokeo la Bwana)
+  if (searchString.includes('epifania') || searchString.includes('tokeo')) {
+    const epiphanyPath = liturgicalDatabase.temporal_cycle?.christmas?.['06-epiphany'];
+    if (epiphanyPath) {
+      // Try Sunday first if it's Sunday
+      if (date.getDay() === 0 && epiphanyPath.sunday && epiphanyPath.sunday[targetCycle]) {
+        if (epiphanyPath.sunday[targetCycle].readings) {
+          console.log('[Readings System] ✓ Found Epiphany Sunday reading');
+          return epiphanyPath.sunday[targetCycle].readings;
+        }
+      }
+      // Try weekday entries
+      const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+      const currentDayName = dayNames[date.getDay()];
+      if (epiphanyPath[currentDayName]) {
+        const dayNode = epiphanyPath[currentDayName];
+        if (dayNode.fixed?.readings) {
+          console.log(`[Readings System] ✓ Found Epiphany weekday reading: ${currentDayName}`);
+          return dayNode.fixed.readings;
+        }
+        // Try cycles
+        if (dayNode[targetCycle]?.readings) {
+          console.log(`[Readings System] ✓ Found Epiphany reading: ${currentDayName} (${targetCycle})`);
+          return dayNode[targetCycle].readings;
+        }
+      }
+    }
+  }
+
+  if (searchString.includes('pasaka') && (date.getDay() === 0 || searchString.includes('dominika'))) {
+    // Easter Sunday: try "Dominika ya Pasaka"
+    const easterPath = liturgicalDatabase.temporal_cycle?.easter?.['00-easter-sunday']?.sunday;
+    if (easterPath && easterPath[targetCycle]) {
+      if (easterPath[targetCycle].readings) {
+        console.log('[Readings System] ✓ Found Easter Sunday reading');
+        return easterPath[targetCycle].readings;
+      }
+    }
+  }
+
+  // Easter octave weekdays (Jumanne/Jumatatu/etc ndani ya Oktava ya Pasaka)
+  if (searchString.includes('oktava') && searchString.includes('pasaka')) {
+    const octavePath = liturgicalDatabase.temporal_cycle?.easter?.['01-easter-octave'];
+    if (octavePath) {
+      const dayOfWeek = date.getDay();
+      const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+      const currentDayName = dayNames[dayOfWeek];
+      
+      if (octavePath[currentDayName]) {
+        const dayNode = octavePath[currentDayName];
+        
+        // Try the correct cycle
+        if (dayNode[targetCycle] && dayNode[targetCycle].readings) {
+          console.log(`[Readings System] ✓ Found Easter octave reading: ${currentDayName} (${targetCycle})`);
+          return dayNode[targetCycle].readings;
+        }
+        
+        // Fallback to any available cycle
+        for (let cycle in dayNode) {
+          if (['I', 'II', 'A', 'B', 'C', 'fixed'].includes(cycle) && dayNode[cycle] && dayNode[cycle].readings) {
+            console.log(`[Readings System] ✓ Found Easter octave reading (fallback): ${currentDayName} (${cycle})`);
+            return dayNode[cycle].readings;
+          }
+        }
+      }
+    }
+  }
+
+  // Search temporal cycle first (seasons)
+  if (liturgicalDatabase.temporal_cycle) {
+    console.log('[Readings System] Searching temporal_cycle...');
+    let bestMatch = searchTree(liturgicalDatabase.temporal_cycle, 0, 'temporal_cycle');
+    if (bestMatch && bestMatch.readings) {
+      return bestMatch.readings;
+    }
+  }
+
+  // Smart weekday lookup for all seasons
+  // Patterns:
+  // - "Juma la 9 Kipindi cha Kawaida" → ordinary.week-09.[dayname]
+  // - "Juma la X la Majilio" → advent.week-X.[dayname]
+  // - "Juma la X la Kwaresima" → lent.week-X or after-ash-wednesday.[dayname]
+  // - "Juma la X la Pasaka" → easter.week-X.[dayname]
+  
+  const dayOfWeek = date.getDay();
+  const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const currentDayName = dayNames[dayOfWeek];
+  
+  const swahiliPatterns = {
+    'kipindi cha kawaida': { path: 'ordinary', format: 'week-{num}' },
+    'majilio': { path: 'advent', format: 'week-{num}' },
+    'kwaresima': { path: 'lent', format: 'week-{num}' },
+    'pasaka': { path: 'easter', format: 'week-{num}' }
+  };
+  
+  // Try to extract season and week number
+  for (const [pattern, config] of Object.entries(swahiliPatterns)) {
+    if (searchString.includes(pattern)) {
+      const weekMatch = searchString.match(/(\d+)/);
+      if (weekMatch) {
+        const weekNum = weekMatch[1];
+        const weekKey = config.format.replace('{num}', String(weekNum).padStart(2, '0'));
+        
+        const seasonPath = liturgicalDatabase.temporal_cycle[config.path];
+        if (seasonPath && seasonPath[weekKey]) {
+          const weekData = seasonPath[weekKey];
+          
+          // Try exact day name first
+          if (weekData[currentDayName]) {
+            const dayNode = weekData[currentDayName];
+            
+            // Try the correct cycle
+            if (dayNode[targetCycle] && dayNode[targetCycle].readings) {
+              console.log(`[Readings System] ✓ Found ${config.path} reading: ${currentDayName} of week ${weekNum} (${targetCycle})`);
+              return dayNode[targetCycle].readings;
+            }
+            
+            // Fallback to any available cycle
+            for (let cycle in dayNode) {
+              if (['I', 'II', 'A', 'B', 'C', 'fixed'].includes(cycle) && dayNode[cycle] && dayNode[cycle].readings) {
+                console.log(`[Readings System] ✓ Found ${config.path} reading (fallback cycle): ${currentDayName} of week ${weekNum} (${cycle})`);
+                return dayNode[cycle].readings;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Special handling for Lent: check after-ash-wednesday section
+  if (searchString.includes('kwaresima')) {
+    const lentPath = liturgicalDatabase.temporal_cycle.lent;
+    if (lentPath && lentPath['after-ash-wednesday']) {
+      const afterAshWed = lentPath['after-ash-wednesday'];
+      if (afterAshWed[currentDayName]) {
+        const dayNode = afterAshWed[currentDayName];
+        for (let cycle in dayNode) {
+          if (['I', 'II', 'A', 'B', 'C', 'fixed'].includes(cycle) && dayNode[cycle] && dayNode[cycle].readings) {
+            console.log(`[Readings System] ✓ Found Lent reading in after-ash-wednesday: ${currentDayName} (${cycle})`);
+            return dayNode[cycle].readings;
+          }
+        }
+      }
+    }
+  }
+
+  // If not found in temporal, search sanctoral cycle (saints & fixed celebrations)
+  if (liturgicalDatabase.sanctoral_cycle) {
+    console.log('[Readings System] Searching sanctoral_cycle...');
+    let bestMatch = searchTree(liturgicalDatabase.sanctoral_cycle, 0, 'sanctoral_cycle');
+    if (bestMatch && bestMatch.readings) {
+      return bestMatch.readings;
+    }
+  }
+
+  console.warn(`[Readings System] ✗ Not found: "${targetTitle}"`);
+  return null;
+}
+
+// === MAIN: Render readings to page ===
+function renderReadings(readingsObj) {
+  const container = document.getElementById('drReadingsContainer');
+  if (!container) return;
+
+  // Clear loading state
+  container.innerHTML = '';
+
+  if (!readingsObj) {
+    container.innerHTML = '<p class="dr-error">Masomo hayajapatikana</p>';
+    return;
+  }
+
+  // Convert to array if object
+  const readingsArray = Array.isArray(readingsObj) ? readingsObj : Object.values(readingsObj || {});
+
+  if (readingsArray.length === 0) {
+    container.innerHTML = '<p class="dr-error">Masomo hayajapatikana kwa siku hii</p>';
+    return;
+  }
+
+  let html = '';
+  readingsArray.forEach(reading => {
+    if (!reading || !reading.reference || !reading.text) return;
+
+    const title = reading.title || 'Somo';
+    const reference = reading.reference || '';
+    const text = (reading.text || '').replace(/\n/g, '<br><br>');
+
+    html += `
+      <div class="dr-reading-block">
+        <div class="dr-reading-label">${title}</div>
+        <div class="dr-reading-ref">${reference}</div>
+        <div class="dr-reading-text">${text}</div>
+      </div>`;
+  });
+
+  container.innerHTML = html || '<p class="dr-error">Masomo hayajapatikana</p>';
+}
+
+// === MAIN: Update readings for a given date ===
+function updateReadingsDisplay(date) {
+  try {
+    const engine = new LiturgicalEngine();
+    const event = engine.getPrecedence(date);
+    const litYear = getLiturgicalYear(date);
+    const isSunday = date.getDay() === 0;
+    const cycle = isSunday ? getSundayCycle(litYear) : getWeekdayCycle(litYear);
+
+    console.log(`[Readings System] Date: ${date.toDateString()}, Event: ${event.name_sw}, Cycle: ${cycle}`);
+
+    // Try to find readings in database
+    const readings = findReadingInDatabase(event.name_sw, date, cycle);
+    renderReadings(readings);
+  } catch (err) {
+    console.error('[Readings System] Error in updateReadingsDisplay:', err);
+    const container = document.getElementById('drReadingsContainer');
+    if (container) {
+      container.innerHTML = '<p class="dr-error">Kosa: ' + err.message + '</p>';
+    }
+  }
+}
+
+// === INITIALIZATION: Load readings data and set up UI ===
+function initializeReadingsSystem() {
+  try {
+    // Load the LITURGICAL_DATA from readings.js (must be loaded first)
+    if (typeof LITURGICAL_DATA !== 'undefined') {
+      liturgicalDatabase = LITURGICAL_DATA;
+    } else {
+      console.warn('[Readings System] LITURGICAL_DATA not found. Readings will not be available.');
+      return;
+    }
+
+    // Set up event listeners for date navigation
+    const prevBtn = document.getElementById('drPrevBtn');
+    const todayBtn = document.getElementById('drTodayBtn');
+    const nextBtn = document.getElementById('drNextBtn');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        currentReadingsDate = addDays(currentReadingsDate, -1);
+        updateReadingsDisplay(currentReadingsDate);
+      });
+    }
+
+    if (todayBtn) {
+      todayBtn.addEventListener('click', () => {
+        currentReadingsDate = new Date();
+        updateReadingsDisplay(currentReadingsDate);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        currentReadingsDate = addDays(currentReadingsDate, 1);
+        updateReadingsDisplay(currentReadingsDate);
+      });
+    }
+
+    // Initial load
+    updateReadingsDisplay(currentReadingsDate);
+
+  } catch (error) {
+    console.error('[Readings System] Error:', error);
+  }
+}
+
+// Defer initialization until readings.js is loaded
+function waitForLiturgicalData() {
+  if (typeof LITURGICAL_DATA !== 'undefined') {
+    console.log('[Readings System] LITURGICAL_DATA found, initializing...');
+    initializeReadingsSystem();
+  } else {
+    console.log('[Readings System] Waiting for LITURGICAL_DATA...');
+    setTimeout(waitForLiturgicalData, 100);
+  }
+}
+
+// Start waiting for data when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', waitForLiturgicalData);
+} else {
+  setTimeout(waitForLiturgicalData, 100);
+}
 </script>
 </html>
