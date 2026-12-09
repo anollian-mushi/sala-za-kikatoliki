@@ -1,0 +1,2397 @@
+:root {
+  --transition: all 0.3s ease;
+  --border-radius: 12px;
+  --about-padding: 0.2em 1.5em;
+  --about-radius: 10px;
+  --about-max-width: 350px;
+  --about-box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+  --about-h2-size: 1.2em;
+  --about-p-size: 1em;
+  --about-p-line: 1.5;
+}
+
+/* Styling for the Feast Name */
+#lit-feast {
+  font-style: italic;
+  /* Makes it italic */
+  font-family: 'Georgia', serif;
+  /* Elegant, traditional font */
+  font-weight: 500;
+  /* Slightly lighter than bold */
+  letter-spacing: 0.5px;
+  /* Adds a tiny bit of breathing room */
+  opacity: 0.95;
+  /* Slight transparency for elegance */
+  font-weight: bold;
+  /* Bold for emphasis */
+}
+
+/* About Modal Styles */
+#aboutModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.about-content {
+  box-sizing: border-box;
+  width: min(92vw, var(--about-max-width));
+  padding: var(--about-padding);
+  border-radius: var(--about-radius);
+  max-width: var(--about-max-width);
+  text-align: left;
+  box-shadow: var(--about-box-shadow);
+  position: relative;
+  transition: background 0.3s, color 0.3s, transform 0.2s ease;
+  max-height: min(84vh, 720px);
+  overflow-y: auto;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+
+/* Theme colors for modal */
+body.ordinary-light #aboutModal .about-content {
+  background: #f8f8f8;
+  color: #222;
+}
+
+body.ordinary-dark #aboutModal .about-content {
+  background: #222;
+  color: #f3f3f3;
+}
+
+body.Christmas-light #aboutModal .about-content {
+  background: #fff8f0;
+  color: #a12c2c;
+}
+
+body.Christmas-dark #aboutModal .about-content {
+  background: #3a1a1a;
+  color: #ffe5e5;
+}
+
+body.lent-light #aboutModal .about-content {
+  background: #f6f0ff;
+  color: #5a2a7a;
+}
+
+body.lent-dark #aboutModal .about-content {
+  background: #2a1a3a;
+  color: #e0cfff;
+}
+
+body.advent-light #aboutModal .about-content {
+  background: #f6f0ff;
+  color: #5a2a7a;
+}
+
+body.advent-dark #aboutModal .about-content {
+  background: #2a1a3a;
+  color: #e0cfff;
+}
+
+/* 🌟 Updated Easter Modal - Radiant & Triumphant */
+body.easter-light #aboutModal .about-content {
+  background: #ffffff;
+  color: #8a6d00;
+}
+
+body.easter-dark #aboutModal .about-content {
+  background: #3d3321;
+  color: #FFD700;
+}
+
+body.red-light #aboutModal .about-content {
+  background: #fff0f0;
+  color: #5c0000;
+}
+
+body.red-dark #aboutModal .about-content {
+  background: #1a0505;
+  color: #ffcdd2;
+}
+
+#aboutModal .about-content h2 {
+  margin: 0 2.5rem 1rem 0;
+  padding-bottom: 0.75rem;
+  font-size: var(--about-h2-size);
+  line-height: 1.25;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+#aboutModal .about-content p {
+  margin: 0 0 1rem;
+  font-size: var(--about-p-size);
+  line-height: var(--about-p-line);
+}
+
+#aboutModal .about-contact {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 24%, transparent);
+  border-left: 4px solid var(--verse-theme-active-bg, #3d803b);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 7%, transparent);
+  white-space: normal;
+}
+
+#aboutModal .about-contact h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--verse-theme-active-bg, #3d803b);
+}
+
+#aboutModal .about-contact a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.6rem;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 70%, transparent);
+  border-radius: 6px;
+  color: var(--settings-text, currentColor);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#aboutModal .about-contact a:hover {
+  background: color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 10%, transparent);
+  border-color: var(--verse-theme-active-bg, #3d803b);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#aboutModal .about-contact a:focus-visible {
+  outline: 2px solid var(--verse-theme-active-bg, currentColor);
+  outline-offset: 2px;
+}
+
+#closeAbout {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  background: var(--settings-bg, #fff);
+  border: 1px solid color-mix(in srgb, var(--settings-text, currentColor) 24%, transparent);
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--settings-text, currentColor);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#closeAbout:hover {
+  background: color-mix(in srgb, var(--settings-text, currentColor) 10%, var(--settings-bg, #fff));
+  border-color: var(--verse-theme-active-bg, currentColor);
+  transform: rotate(5deg);
+}
+
+#closeAbout:focus-visible {
+  outline: 2px solid var(--verse-theme-active-bg, currentColor);
+  outline-offset: 2px;
+}
+
+#aboutBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--about-h2-size);
+  padding: 0 0.5em;
+  color: inherit;
+  transition: color 0.3s;
+}
+
+body[class*="dark"] #aboutBtn {
+  color: #f3f3f3;
+}
+
+#aboutLabel {
+  font-size: 0.8em;
+  color: inherit;
+  opacity: 0.7;
+  margin-top: 2px;
+  text-align: center;
+  display: block;
+}
+
+/* Base font size for better scaling with slider */
+html {
+  font-size: 16px;
+  /* Default base font size */
+}
+
+/* --- THEME VARIABLE DEFINITIONS (REVISED) --- */
+
+
+@media (prefers-color-scheme: light) {
+  input[type="text"]::placeholder {
+    color: white;
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  input[type="text"]::placeholder {
+    color: black;
+    opacity: 0.5;
+  }
+}
+
+/* 💚 Ordinary Time (Enhanced Contrast) */
+body.ordinary-light {
+  --primary-bg: #f7fff6;
+  --text-color: #063a04;
+  --header-bg: linear-gradient(135deg, #3d803b, #2a6d29);
+  --card-bg: rgba(255, 255, 255, 0.4);
+  --settings-bg: #eee;
+  --settings-text: #000;
+  --search-result-bg: rgba(255, 255, 255, 0.9);
+  --search-result-hover: #eaf3ea;
+  --daily-verse-bg: #f3fff3;
+  /* very light pastel green */
+  --verse-panel-bg: #f1f8f1;
+  --verse-panel-text: #111;
+  --verse-theme-bg: #81c784;
+  /* medium green, much deeper than daily-verse-bg */
+  --verse-theme-text: #063a04;
+  /* Dark green text */
+  --verse-theme-active-bg: #3d803b;
+  --verse-theme-active-text: #ffffff;
+}
+
+body.ordinary-dark {
+  --primary-bg: #0b1a0a;
+  --text-color: #e0f0e0;
+  --header-bg: linear-gradient(135deg, #0e3d0d, #052a04);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --settings-bg: #1e1e1e;
+  --settings-text: #f5f5f5;
+  --search-result-bg: rgba(30, 30, 30, 0.9);
+  --search-result-hover: rgba(60, 60, 60, 0.9);
+  --daily-verse-bg: #112a11;
+  --verse-panel-bg: #102010;
+  --verse-panel-text: #e0f0e0;
+  --verse-theme-bg: #225c22;
+  /* darker green for contrast */
+  --verse-theme-text: #e0f0e0;
+  /* Light green text */
+  --verse-theme-active-bg: #3d803b;
+  --verse-theme-active-text: #ffffff;
+}
+
+/* 🎄 Christmas (Corrected Theme) */
+body.Christmas-light {
+  --primary-bg: #fff8f8;
+  --text-color: #006400;
+  /* Deep festive green */
+  --header-bg: linear-gradient(135deg, #d32f2f 30%, #f59e0b 100%);
+  /* Vibrant red to gold gradient */
+  --card-bg: rgba(255, 255, 255, 0.5);
+  --settings-bg: #fdeaea;
+  --settings-text: #000;
+  --search-result-bg: rgba(255, 248, 248, 0.9);
+  --search-result-hover: #fae0e0;
+  --daily-verse-bg: #fff7fa;
+  /* very light pink */
+  --verse-panel-bg: #fff5f5;
+  --verse-panel-text: #8B0000;
+  /* Dark Red */
+  --verse-theme-bg: #ffb3b3;
+  /* medium pink, much deeper than daily-verse-bg */
+  --verse-theme-text: #8B0000;
+  /* Dark red text */
+  --verse-theme-active-bg: #D62828;
+  --verse-theme-active-text: #ffffff;
+}
+
+body.Christmas-dark {
+  --primary-bg: #2A0E0E;
+  /* Deep Velvety Red */
+  --text-color: #ffffff;
+  --header-bg: linear-gradient(135deg, #991b1b 30%, #b45309 100%);
+  /* Deep red to rich gold gradient */
+  --card-bg: rgba(255, 215, 153, 0.07);
+  --settings-bg: #4d1a1a;
+  --settings-text: #fff8f8;
+  --search-result-bg: rgba(42, 14, 14, 0.9);
+  --search-result-hover: rgba(80, 20, 20, 0.9);
+  --daily-verse-bg: #5a2424;
+  --verse-panel-bg: #4d1a1a;
+  --verse-panel-text: #ffd799;
+  --verse-theme-bg: #7d2d2d;
+  /* darker muted red for contrast */
+  --verse-theme-text: #ffd799;
+  /* Warm golden text */
+  --verse-theme-active-bg: #D62828;
+  --verse-theme-active-text: #ffffff;
+}
+
+/* 🎄 Fix for Active Category in Christmas Mode */
+body.Christmas-light .category.active,
+body.Christmas-dark .category.active {
+  background: #FFD700;
+  /* Gold background */
+  color: #8B0000;
+  /* Dark red text */
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
+  /* A slightly stronger glow */
+}
+
+/* 💜 Lent (Enhanced Readability) */
+body.lent-light {
+  --primary-bg: #f9f5ff;
+  --text-color: #31004f;
+  --header-bg: linear-gradient(135deg, #9B59B6, #8e44ad);
+  --card-bg: rgba(255, 255, 255, 0.4);
+  --settings-bg: #f4eef7;
+  --settings-text: #000;
+  --search-result-bg: rgba(255, 255, 255, 0.9);
+  --search-result-hover: #e8dff1;
+  --daily-verse-bg: #f6eaff;
+  /* very light purple */
+  --verse-panel-bg: #f5effa;
+  --verse-panel-text: #31004f;
+  --verse-theme-bg: #b39ddb;
+  /* medium purple, much deeper than daily-verse-bg */
+  --verse-theme-text: #31004f;
+  /* Dark purple text */
+  --verse-theme-active-bg: #9B59B6;
+  --verse-theme-active-text: #ffffff;
+}
+
+body.lent-dark {
+  --primary-bg: #160a21;
+  --text-color: #e5cfff;
+  --header-bg: linear-gradient(135deg, #4C1A74, #3d155b);
+  --card-bg: rgba(229, 207, 255, 0.07);
+  --settings-bg: #2a1a38;
+  --settings-text: #f5f5f5;
+  --search-result-bg: rgba(42, 26, 56, 0.9);
+  --search-result-hover: rgba(61, 21, 91, 0.9);
+  --daily-verse-bg: #3d155b;
+  --verse-panel-bg: #2c1a3e;
+  --verse-panel-text: #e5cfff;
+  --verse-theme-bg: #4c2a74;
+  /* darker muted purple for contrast */
+  --verse-theme-text: #e5cfff;
+  /* Light purple text */
+  --verse-theme-active-bg: #8e44ad;
+  --verse-theme-active-text: #ffffff;
+}
+
+/* 💜 advent (Enhanced Readability) */
+body.advent-light {
+  --primary-bg: #f9f5ff;
+  --text-color: #31004f;
+  --header-bg: linear-gradient(135deg, #9B59B6, #8e44ad);
+  --card-bg: rgba(255, 255, 255, 0.4);
+  --settings-bg: #f4eef7;
+  --settings-text: #000;
+  --search-result-bg: rgba(255, 255, 255, 0.9);
+  --search-result-hover: #e8dff1;
+  --daily-verse-bg: #f6eaff;
+  /* very light purple */
+  --verse-panel-bg: #f5effa;
+  --verse-panel-text: #31004f;
+  --verse-theme-bg: #b39ddb;
+  /* medium purple, much deeper than daily-verse-bg */
+  --verse-theme-text: #31004f;
+  /* Dark purple text */
+  --verse-theme-active-bg: #9B59B6;
+  --verse-theme-active-text: #ffffff;
+}
+
+body.advent-dark {
+  --primary-bg: #160a21;
+  --text-color: #e5cfff;
+  --header-bg: linear-gradient(135deg, #4C1A74, #3d155b);
+  --card-bg: rgba(229, 207, 255, 0.07);
+  --settings-bg: #2a1a38;
+  --settings-text: #f5f5f5;
+  --search-result-bg: rgba(42, 26, 56, 0.9);
+  --search-result-hover: rgba(61, 21, 91, 0.9);
+  --daily-verse-bg: #3d155b;
+  --verse-panel-bg: #2c1a3e;
+  --verse-panel-text: #e5cfff;
+  --verse-theme-bg: #4c2a74;
+  /* darker muted purple for contrast */
+  --verse-theme-text: #e5cfff;
+  /* Light purple text */
+  --verse-theme-active-bg: #8e44ad;
+  --verse-theme-active-text: #ffffff;
+}
+
+
+
+/* 🌟 Easter (Radiant & Triumphant Update) */
+/* 🌟 Easter (Sun-Drenched & Radiant Update) */
+body.easter-light {
+  --primary-bg: #fffdf5;
+  /* Warm Dawn Ivory - not pure white */
+  --text-color: #4a3b00;
+  /* Deep bronze-tinted text */
+  --header-bg: linear-gradient(135deg, #FFD700 100%, #fff1a8 50%, #FFD700 100%);
+  /* Shining gold */
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --settings-bg: #fffcf0;
+  --settings-text: #4a3b00;
+  --search-result-bg: rgba(255, 255, 255, 0.95);
+  --search-result-hover: #fff9c4;
+  --daily-verse-bg: #fff9c4;
+  /* Soft sunlight yellow */
+  --verse-panel-bg: #fffef0;
+  /* Warm cream */
+  --verse-panel-text: #5d4037;
+  --verse-theme-bg: #ffecb3;
+  /* Medium warm gold */
+  --verse-theme-text: #7b5e00;
+  --verse-theme-active-bg: #FFD700;
+  --verse-theme-active-text: #000000;
+}
+
+body.easter-dark {
+  --primary-bg: #1e1910;
+  /* Warm Bronze-Black */
+  --text-color: #fff4d1;
+  /* Ivory text */
+  --header-bg: linear-gradient(135deg, #b48608 0%, #FFD700 50%, #b48608 100%);
+  /* Rich metallic gold */
+  --card-bg: rgba(255, 244, 209, 0.08);
+  /* Slightly more visible glow */
+  --settings-bg: #2d2618;
+  --settings-text: #fff4d1;
+  --search-result-bg: rgba(30, 25, 16, 0.95);
+  --search-result-hover: #3d3321;
+  --daily-verse-bg: #3d3321;
+  --verse-panel-bg: #262014;
+  --verse-panel-text: #fff4d1;
+  --verse-theme-bg: #5c4d2d;
+  --verse-theme-text: #FFD700;
+  --verse-theme-active-bg: #FFD700;
+  --verse-theme-active-text: #1e1910;
+}
+
+/* ✨ Easter Glow & Border Effects */
+body.easter-light .category.active,
+body.easter-dark .category.active {
+  background: #FFD700;
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+  /* Easter Joy Glow */
+  border: 1px solid #fff;
+}
+
+/* Make the header text pop on the gold gradient */
+body.easter-light header h1,
+body.easter-dark header h1 {
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+  color: #333;
+}
+
+/* 🔥 Red (Martyrs & Holy Spirit) */
+/* 🔥 Red (Martyrs & Holy Spirit) - Variable Based */
+body.red-light {
+  --primary-bg: #fff0f0;
+  /* Very soft rose tint */
+  --text-color: #5c0000;
+  /* Deep Maroon */
+  --header-bg: linear-gradient(135deg, #d32f2f, #b71c1c);
+  /* Crimson Gradient */
+  --card-bg: rgba(255, 255, 255, 0.5);
+  --settings-bg: #fff5f5;
+  --settings-text: #000;
+  --search-result-bg: rgba(255, 255, 255, 0.95);
+  --search-result-hover: #ffebee;
+  --daily-verse-bg: #ffebee;
+  --verse-panel-bg: #ffcdd2;
+  --verse-panel-text: #3e0000;
+  --verse-theme-bg: #ef9a9a;
+  --verse-theme-text: #3e0000;
+  --verse-theme-active-bg: #d32f2f;
+  --verse-theme-active-text: #ffffff;
+}
+
+body.red-dark {
+  --primary-bg: #1a0505;
+  /* Deep brownish-black (dried blood tone) */
+  --text-color: #ffcdd2;
+  /* Pale Pink text */
+  --header-bg: linear-gradient(135deg, #8e0000, #5a0000);
+  /* Dark Blood Red */
+  --card-bg: rgba(255, 205, 210, 0.05);
+  --settings-bg: #2b0b0b;
+  --settings-text: #ffebee;
+  --search-result-bg: rgba(43, 11, 11, 0.95);
+  --search-result-hover: rgba(80, 20, 20, 0.9);
+  --daily-verse-bg: #3e0e0e;
+  --verse-panel-bg: #2e0808;
+  --verse-panel-text: #ffcdd2;
+  --verse-theme-bg: #5a1a1a;
+  --verse-theme-text: #ffcdd2;
+  --verse-theme-active-bg: #d32f2f;
+  --verse-theme-active-text: #ffffff;
+}
+
+/* 🔴 Apply the Red Border (using your new variables) */
+body.red-light .section,
+body.red-dark .section {
+  border-left: 5px solid var(--verse-theme-active-bg);
+}
+
+/* 1. APPLY BORDER-LEFT COLOR DYNAMICALLY */
+body.ordinary-light .section,
+body.ordinary-dark .section,
+body.advent-light .section,
+body.advent-dark .section,
+body.lent-light .section,
+body.lent-dark .section,
+body.Christmas-light .section,
+body.Christmas-dark .section,
+body.easter-light .section,
+body.easter-dark .section,
+body.red-light .section,
+body.red-dark .section {
+  border-left: 5px solid var(--verse-theme-active-bg);
+}
+
+/* 🔥 Fix for Active Category in Red Mode */
+body.red-light .category.active,
+body.red-dark .category.active {
+  background: #d32f2f;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(211, 47, 47, 0.4);
+  border: 1px solid #b71c1c;
+}
+
+/* --- GLOBAL STYLES --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-size: 1rem;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background: var(--primary-bg);
+  color: var(--text-color);
+  transition: background 0.5s, color 0.5s;
+}
+
+header {
+  background: var(--header-bg);
+  color: white;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  position: relative;
+  top: 0;
+  z-index: 1000;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+body.easter-dark header {
+  color: #1a140a;
+}
+
+.header-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+input[type="text"] {
+  padding: 0.5em;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font-size: 1em;
+  transition: border 0.2s;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  /* allow wrapping on small screens */
+  justify-content: flex-start;
+  /* or space-between / center / flex-start based on your flavor */
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--settings-bg);
+  position: sticky;
+  top: 0px;
+  z-index: 999;
+  font-weight: bold;
+  width: 100%;
+  /* full width of parent */
+}
+
+
+.category {
+  flex: 1 1 auto;
+  /* allows each category to grow and shrink naturally */
+  min-width: 100px;
+  /* prevents them from being too small */
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--border-radius);
+  background: rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  text-align: center;
+  white-space: normal
+}
+
+.category.active {
+  background: var(--header-bg);
+  /* Use a consistent highlight color */
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+body.easter-dark .category.active {
+  color: #1a140a;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.section.active {
+  display: block;
+}
+
+.prayer {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  margin: 1em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.prayer-button {
+  width: 100%;
+  padding: 1em;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: var(--text-color);
+}
+
+.content {
+  padding: 0 1em;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: var(--transition);
+  color: var(--text-color);
+}
+
+.content.active {
+  padding: 1em;
+  max-height: 4000px;
+  opacity: 1;
+}
+
+/* =====================================================
+   SETTINGS PANEL (FAB POPUP) — Modern Card Design
+   ===================================================== */
+#settings {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 92vw;
+  max-width: 300px;
+
+  /* Glassmorphism base that works with all themes */
+  background-color: var(--settings-bg);
+  color: var(--settings-text);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    0 2px 8px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.96);
+  transform-origin: bottom right;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s ease,
+    visibility 0.25s;
+  z-index: 1100;
+}
+
+#settings.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Panel header strip */
+#settings::before {
+  content: "Settings";
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.1rem 0.6rem;
+  opacity: 0.45;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+/* Settings rows — each label+control pair */
+#settings label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.93em;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.75;
+  padding: 0.7rem 1.1rem 0.1rem;
+  letter-spacing: 0.01em;
+}
+
+/* App-styled select controls */
+#settings .app-select {
+  display: block;
+  width: calc(100% - 2.2rem);
+  margin: 0 1.1rem 0.1rem;
+}
+
+.app-select {
+  position: relative;
+  color: var(--settings-text);
+}
+
+.app-select-source {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+}
+
+.app-select-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.8rem;
+  margin: 0;
+  padding: 0.55em 0.75em;
+  font-size: 0.95em;
+  font-family: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--settings-text, var(--text-color));
+  background: rgba(128, 128, 128, 0.12);
+  background: color-mix(in srgb, var(--settings-text, var(--text-color)) 7%, var(--settings-bg, var(--primary-bg)));
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  border: 1px solid color-mix(in srgb, var(--settings-text, var(--text-color)) 16%, transparent);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-select-button:hover,
+.app-select-button[aria-expanded="true"] {
+  border-color: var(--verse-theme-active-bg, #3d803b);
+  background: rgba(128, 128, 128, 0.18);
+  background: color-mix(in srgb, var(--settings-text, var(--text-color)) 11%, var(--settings-bg, var(--primary-bg)));
+}
+
+.app-select-button:focus-visible,
+.app-select-option:focus-visible {
+  outline: 3px solid rgba(61, 128, 59, 0.65);
+  outline: 3px solid color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 65%, transparent);
+  outline-offset: 2px;
+}
+
+.app-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-select-chevron {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  opacity: 0.65;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.18s ease;
+}
+
+.app-select-button[aria-expanded="true"] .app-select-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.app-select-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  left: 0;
+  z-index: 1300;
+  display: grid;
+  gap: 0.1rem;
+  max-height: min(15rem, 45vh);
+  padding: 0.25rem;
+  overflow-y: auto;
+  border: 1px solid rgba(61, 128, 59, 0.25);
+  border: 1px solid color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 25%, transparent);
+  border-radius: 14px;
+  background: var(--settings-bg, var(--primary-bg));
+  color: var(--settings-text, var(--text-color));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.app-select-menu[hidden] {
+  display: none;
+}
+
+.app-select-menu.opens-up {
+  top: auto;
+  bottom: calc(100% + 0.4rem);
+}
+
+.app-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.3rem 0.65rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.app-select-option:hover,
+.app-select-option[aria-selected="true"] {
+  background: rgba(61, 128, 59, 0.16);
+  background: color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 16%, transparent);
+}
+
+.app-select-option[aria-selected="true"] {
+  font-weight: 700;
+}
+
+.app-select-check {
+  min-width: 1rem;
+  color: var(--verse-theme-active-bg, #3d803b);
+  text-align: right;
+}
+
+#setupModal .app-select {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+#setupModal .app-select-button {
+  min-height: 2.9rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+}
+
+/* Dark mode toggle row — special inline layout */
+#settings #darkModeSetting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.1rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.1);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+  margin: 0.3rem 0;
+}
+
+#settings div label {
+  padding: 0;
+  margin: 0;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+/* Modern toggle switch for dark mode */
+#settings input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 99px;
+  background: rgba(128, 128, 128, 0.3);
+  border: 1.5px solid rgba(128, 128, 128, 0.2);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+#settings input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  top: 1px;
+  left: 1px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+#settings input[type="checkbox"]:checked {
+  background: var(--verse-theme-active-bg, #3d803b);
+  border-color: var(--verse-theme-active-bg, #3d803b);
+}
+
+#settings input[type="checkbox"]:checked::after {
+  transform: translateX(18px);
+}
+
+/* Font size slider section */
+#settings input[type="range"] {
+  display: block;
+  width: calc(100% - 2.2rem);
+  margin: 0.2rem 1.1rem 1.1rem;
+  accent-color: var(--verse-theme-active-bg, #3d803b);
+  cursor: pointer;
+  height: 4px;
+}
+
+#fontSizeSlider {
+  width: 100%;
+  accent-color: var(--verse-theme-active-bg, #3d803b);
+}
+
+/* =====================================================
+   FAB SETTINGS BUTTON
+   ===================================================== */
+#settingsBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+  background: var(--header-bg);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.25),
+    0 1px 4px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#settingsBtn:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+#settingsBtn:active {
+  transform: scale(0.95);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.categories .category .icon {
+  font-size: 1.2em;
+  margin-right: 8px;
+}
+
+.categories .category.active .icon {
+  color: inherit;
+}
+
+#welcome-message {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 1em;
+}
+
+.welcome-message h2,
+.welcome-message p {
+  text-align: center;
+}
+
+#fontSizeSlider {
+  width: 100%;
+  margin-top: 0.3rem;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1300;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fix for Modals to respect Dark Mode */
+.modal-content {
+  background-color: var(--settings-bg);
+  /* Auto-changes with theme */
+  color: var(--settings-text);
+  /* Auto-changes with theme */
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  width: 90%;
+  max-width: 380px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: auto;
+}
+
+.modal-content h2 {
+  margin: 0 0 1.2rem 0;
+  font-size: 1.3rem;
+}
+
+.modal-content label {
+  display: block;
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="number"],
+.modal-content select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.modal-content input[type="text"]:focus,
+.modal-content input[type="email"]:focus,
+.modal-content input[type="number"]:focus,
+.modal-content select:focus {
+  outline: none;
+  border-color: var(--header-bg);
+}
+
+.modal-content button {
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.7rem;
+  background: var(--header-bg);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.modal-content button:hover {
+  opacity: 0.9;
+}
+
+.modal-content button:active {
+  opacity: 0.8;
+}
+
+/* Welcome modal animation */
+#welcomeModal .modal-content {
+  text-align: center;
+  animation: popInWelcome 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 350px;
+}
+
+#releaseNotesModal {
+  z-index: 2100;
+}
+
+#releaseNotesModal .modal-content {
+  text-align: center;
+  animation: popInWelcome 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 380px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.release-notes-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.release-notes-list li + li {
+  margin-top: 0.5rem;
+}
+
+.release-notes-blessing {
+  margin: 0;
+}
+
+.release-notes-contact {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 24%, transparent);
+  border-left: 3px solid var(--verse-theme-active-bg, #3d803b);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 6%, transparent);
+  text-align: left;
+}
+
+.release-notes-contact h3 {
+  margin: 0 0 0.45rem;
+  color: var(--verse-theme-active-bg, #3d803b);
+  font-size: 0.9rem;
+}
+
+.release-notes-contact a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.6rem;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 70%, transparent);
+  border-radius: 6px;
+  color: var(--settings-text, currentColor);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease;
+}
+
+.release-notes-contact a:hover,
+.release-notes-contact a:focus-visible {
+  background: color-mix(in srgb, var(--verse-theme-active-bg, #3d803b) 12%, transparent);
+  border-color: var(--verse-theme-active-bg, #3d803b);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.release-notes-contact a:focus-visible {
+  outline: 2px solid var(--verse-theme-active-bg, #3d803b);
+  outline-offset: 1px;
+}
+
+/* Exit animation */
+#welcomeModal.closing .modal-content {
+  animation: popOutWelcome 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.content .break {
+  white-space: pre-line;
+}
+
+#searchResults {
+  position: fixed;
+  top: 200px;
+  /* ⬆️ INCREASED: Pushes results below the taller header */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+  max-height: 60vh;
+  overflow-y: auto;
+
+  /* Visual Improvements */
+  background: var(--search-result-bg);
+  color: var(--text-color);
+  backdrop-filter: blur(8px);
+  /* Blur the text behind it */
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  /* Stronger shadow for depth */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  /* Subtle highlight border */
+
+  z-index: 2000;
+  padding: 1rem;
+}
+
+/* On Laptops, move search results up slightly */
+@media (min-width: 768px) {
+  #searchResults {
+    top: 140px;
+  }
+}
+
+#searchResults ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#searchResults li {
+  padding: 0.5em;
+  margin-bottom: 0.5em;
+  cursor: pointer;
+  border-bottom: 1px solid #ccc;
+  margin-top: auto;
+}
+
+#searchResults li:hover {
+  background-color: var(--search-result-hover);
+}
+
+/* Rosary section */
+.mystery-set-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mystery-set-selector button {
+  padding: 0.5rem;
+  border: none;
+  border-radius: var(--border-radius);
+  background: rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.mystery-set-selector button.active {
+  background: var(--header-bg);
+  color: white;
+}
+
+body.easter-dark .mystery-set-selector button.active {
+  color: #1a140a;
+}
+
+.mysteries-list {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mysteries-list li {
+  margin-bottom: 0.5rem;
+}
+
+#dynamicMysteries h3 {
+  font-size: 1.1rem;
+}
+
+#dynamicMysteries li {
+  font-size: 1rem;
+  white-space: pre-line;
+  line-height: 1.4;
+}
+
+/* Daily verse section */
+.daily-verse {
+  margin: 1em;
+  padding: 1em;
+  border-radius: var(--border-radius);
+  font-style: italic;
+  background-color: var(--daily-verse-bg);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.daily-verse button {
+  margin-top: 1rem;
+  padding: 0.5em 1em;
+  font-size: 0.9rem;
+  background-color: var(--verse-theme-bg);
+  color: var(--verse-theme-text);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.verse-panel {
+  background: var(--verse-panel-bg);
+  color: var(--verse-panel-text);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-top: 1rem;
+}
+
+.verse-block {
+  margin-bottom: 1rem;
+}
+
+.verse-theme-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.verse-theme {
+  padding: 0.4rem 1rem;
+  border-radius: var(--border-radius);
+  background: var(--verse-theme-bg);
+  /* This will now be a soft, solid color */
+  color: var(--verse-theme-text);
+  cursor: pointer;
+  border: none;
+  /* Ensure no border is present */
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.verse-theme.active {
+  background: var(--verse-theme-active-bg);
+  color: var(--verse-theme-active-text, white);
+  /* Use new variable */
+  border: 1px solid var(--verse-theme-active-bg);
+  font-weight: bold;
+}
+
+.verse-theme:hover {
+  background: var(--verse-theme-active-bg);
+  color: var(--verse-theme-active-text, white);
+  /* Use new variable */
+  border-color: var(--verse-theme-active-bg);
+}
+
+.back-to-today-wrapper {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+
+
+
+/* 🎄 Vibrant Header Enhancements */
+body.Christmas-light header,
+body.Christmas-dark header {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(218, 165, 32, 0.5);
+  /* Golden glow */
+}
+
+/* ✨ Category Glow Effects */
+body.Christmas-light .category,
+body.Christmas-dark .category {
+  background: linear-gradient(145deg, #FF4C4C, #B82020);
+  border: 1px solid #FFD700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+  color: white;
+}
+
+body.Christmas-light .category:hover,
+body.Christmas-dark .category:hover {
+  background: #FFD700;
+  color: #8B0000;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+/* 🌟 Verse Panel Shine */
+body.Christmas-light .verse-panel,
+body.Christmas-dark .verse-panel {
+  background: linear-gradient(to bottom, #fff5f5, #ffe3e3);
+  box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+}
+
+/* 🌟 FAB Button Magic */
+body.Christmas-light #settingsBtn,
+body.Christmas-dark #settingsBtn {
+  background: linear-gradient(135deg, #FFD700, #FF4C4C);
+  color: white;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.Christmas-light #settingsBtn:hover,
+body.Christmas-dark #settingsBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.6);
+}
+
+/* 📜 Prayer Cards Glow */
+body.Christmas-light .prayer,
+body.Christmas-dark .prayer {
+  border: 2px solid #D62828;
+  background: linear-gradient(to bottom, #fff8f8, #ffeaea);
+  box-shadow: 0 4px 10px rgba(178, 32, 32, 0.2);
+}
+
+/* 🔧 Fix prayer background and text in Christmas-dark mode */
+body.Christmas-dark .prayer {
+  background: linear-gradient(to bottom, #3d1a1a, #2a0e0e);
+  /* deep red wine gradient */
+  color: #ffd799;
+  /* warm gold text */
+  box-shadow: 0 4px 10px rgba(255, 215, 0, 0.15);
+  border: 1px solid #A01C1C;
+}
+
+/* Optional enhanced style */
+body.Christmas-dark .prayer-button {
+  color: #ffd799;
+}
+
+body.Christmas-dark .content {
+  color: #fff8f8;
+}
+
+body.Christmas-dark .prayer {
+  box-shadow: 0 6px 16px rgba(255, 215, 0, 0.15);
+}
+
+/* 🎄 Fix verse-panel background in Christmas-dark */
+body.Christmas-dark .verse-panel {
+  background: linear-gradient(to bottom, #3a0e0e, #2a0e0e);
+  /* Deep wine gradient */
+  color: #ffd799;
+  /* Warm golden text */
+  border: 1px solid #A01C1C;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.15);
+}
+
+/* Add this to your existing styles */
+.rosary-sub-sections {
+  position: relative;
+}
+
+.sub-section {
+  display: none;
+}
+
+.sub-section.active {
+  display: block;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Subcategories Navigation Styles (Rosary + Sala za Watakatifu) */
+.rosary-categories,
+.saints-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  margin: 0.5rem 0.1rem;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+  position: relative;
+  z-index: 100;
+}
+
+.rosary-categories .category,
+.saints-categories .category {
+  flex: 1 1 auto;
+  min-width: 120px;
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--border-radius);
+  background: rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.rosary-categories .category:hover,
+.saints-categories .category:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rosary-categories .category.active,
+.saints-categories .category.active {
+  background: var(--header-bg);
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Special styling for Easter dark mode */
+body.easter-dark .rosary-categories .category.active,
+body.easter-dark .saints-categories .category.active {
+  color: #1a140a;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .rosary-categories,
+  .saints-categories {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rosary-categories .category,
+  .saints-categories .category {
+    max-width: 100%;
+  }
+}
+
+
+/* Ensure header text doesn't break on small phones */
+#liturgical-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+}
+
+/* Header Feast Name - Interactive */
+#liturgical-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  /* Shows hand icon */
+  transition: transform 0.2s, opacity 0.2s;
+  border-radius: 8px;
+}
+
+#liturgical-info:active {
+  transform: scale(0.95);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Add a tiny "info" icon hint */
+#lit-feast::after {
+  content: ' ⓘ';
+  font-size: 0.8em;
+  opacity: 0.7;
+  font-style: normal;
+}
+
+/* Notification Settings Modal Styles */
+#notificationModal .modal-content {
+  max-width: 360px;
+  z-index: 3000;
+}
+
+#closeNotification {
+  float: right;
+  font-size: 1.5em;
+  cursor: pointer;
+  color: var(--settings-text);
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+#closeNotification:hover {
+  opacity: 1;
+}
+
+.notification-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  padding: 0.65rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  gap: 1rem;
+}
+
+.notification-setting label {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.notification-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 99px;
+  background: rgba(128, 128, 128, 0.3);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.notification-toggle::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.notification-toggle:checked {
+  background: var(--header-bg);
+  border-color: var(--header-bg);
+}
+
+.notification-toggle:checked::after {
+  transform: translateX(18px);
+}
+
+#notificationSettingsBtn {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.5rem;
+  margin-bottom: -1px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  background: var(--header-bg);
+  border: none;
+  border-radius: 0 0 19px 19px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+#notificationSettingsBtn:hover {
+  opacity: 0.9;
+}
+
+#notificationSettingsBtn:active {
+  opacity: 0.8;
+}
+
+#saveNotificationSettingsBtn {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.8rem;
+  background: var(--header-bg);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: opacity 0.2s ease;
+}
+
+#saveNotificationSettingsBtn:hover {
+  opacity: 0.9;
+}
+
+#saveNotificationSettingsBtn:active {
+  opacity: 0.8;
+}
+
+/* "Alarms & reminders" row - always visible in the notification settings so the user can
+   see the state. Needed because Android 14+ denies exact alarms by default and, without
+   it, reminders become inexact alarms that Doze defers for hours. */
+#alarmPermissionBtn {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.8rem;
+  background: rgba(255, 159, 10, 0.15);
+  color: var(--settings-text);
+  border: 1px solid #ff9f0a;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+#alarmPermissionBtn:hover:not([disabled]) {
+  background: rgba(255, 159, 10, 0.28);
+}
+
+#alarmPermissionBtn:active:not([disabled]) {
+  opacity: 0.8;
+}
+
+/* Granted / not applicable: shown as a muted status row instead of disappearing. */
+#alarmPermissionBtn[disabled] {
+  opacity: 0.65;
+  border-style: dashed;
+  cursor: default;
+}
+
+/* Welcome Modal Styles */
+.welcomeModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcomeModal.show {
+  display: flex;
+  animation: slideInWelcome 0.4s ease-out;
+}
+
+.welcomeModal-content {
+  background-color: var(--settings-bg);
+  color: var(--settings-text);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 350px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: popInWelcome 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.welcomeModal-content h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.welcomeModal-content p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+@keyframes slideInWelcome {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popInWelcome {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes popOutWelcome {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* setupModal styles */
+.setupmodal {
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Fix for Modals to respect Dark Mode */
+.setupmodal-content {
+  background-color: var(--settings-bg);
+  /* Auto-changes with theme */
+  color: var(--settings-text);
+  /* Auto-changes with theme */
+
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  /* Stronger shadow */
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Subtle border for dark mode */
+}
+
+.setupmodal-content h2 {
+  margin-bottom: 1rem;
+}
+
+#setupModal .setupmodal-content label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+#setupModal #userNameInput {
+  display: block;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.85rem;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border: 1px solid color-mix(in srgb, var(--settings-text) 24%, transparent);
+  border-radius: 12px;
+  background: var(--settings-bg);
+  color: var(--settings-text);
+  font: inherit;
+  text-align: left;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#setupModal #userNameInput::placeholder {
+  color: #888;
+  color: color-mix(in srgb, var(--settings-text) 58%, var(--settings-bg));
+  opacity: 1;
+}
+
+#setupModal #userNameInput:focus-visible {
+  outline: none;
+  border-color: var(--verse-theme-active-bg);
+  box-shadow: 0 0 0 3px rgba(61, 128, 59, 0.22);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--verse-theme-active-bg) 22%, transparent);
+}
+
+#setupModal #saveUserDetailsBtn {
+  width: 100%;
+  min-height: 2.9rem;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  background-color: var(--verse-theme-active-bg);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DAILY READINGS  —  append this entire block to the END of styles.css
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Section wrapper: reuses .daily-verse background/radius from the
+      existing theme so it picks up all seasonal colour variables  ── */
+.dr-section {
+  /* inherits margin/padding/border-radius/background from .daily-verse */
+  font-style: normal;
+  /* override the italic from .daily-verse */
+}
+
+/* ── Clickable header row ── */
+.dr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dr-header:focus {
+  outline: 2px solid var(--verse-theme-active-bg, #3d803b);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.dr-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.dr-chevron {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  transition: transform 0.3s ease;
+}
+
+.dr-section.dr-open .dr-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Collapsible panel (reuses .verse-panel card style) ── */
+.dr-panel {
+  margin-top: 0.75rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease, margin-top 0.3s ease;
+  padding: 0;
+  /* collapse padding when closed */
+}
+
+.dr-section.dr-open .dr-panel {
+  max-height: 9000px;
+  /* large enough for any reading list */
+  opacity: 1;
+  padding: 1rem;
+  /* restore padding when open */
+}
+
+/* ── Meta row (date · feast · cycle) ── */
+.dr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+  padding-bottom: 0.6rem;
+}
+
+.dr-date {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--verse-panel-text);
+  opacity: 0.9;
+}
+
+.dr-feast {
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--verse-theme-active-bg, #3d803b);
+  font-weight: 600;
+}
+
+.dr-cycle {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  color: var(--verse-panel-text);
+}
+
+/* ── Individual reading cards ── */
+.dr-reading-block {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  margin-bottom: 1rem;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid var(--verse-theme-active-bg, #3d803b);
+  transition: background 0.3s ease;
+}
+
+.dr-reading-block:last-child {
+  margin-bottom: 0;
+}
+
+.dr-reading-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--verse-theme-active-bg, #3d803b);
+  margin-bottom: 0.25rem;
+  opacity: 0.85;
+}
+
+.dr-reading-ref {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--verse-panel-text);
+  margin-bottom: 0.6rem;
+  opacity: 0.8;
+}
+
+.dr-reading-text {
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--verse-panel-text);
+  white-space: pre-line;
+}
+
+/* ── AI-generated readings notice ── */
+.dr-ai-notice {
+  font-size: 0.78rem;
+  opacity: 0.55;
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+/* ── Navigation buttons row ── */
+.dr-nav {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.12);
+}
+
+.dr-nav-btn {
+  /* inherits .verse-theme styles (bg, color, radius, hover) */
+  min-width: 80px;
+}
+
+/* ── States ── */
+.dr-loading,
+.dr-error {
+  text-align: center;
+  padding: 1rem;
+  opacity: 0.65;
+  font-size: 0.93rem;
+  color: var(--verse-panel-text);
+}
+
+.dr-error {
+  color: #c0392b;
+  opacity: 0.9;
+}
+
+/* ── Spinner animation for loading state ── */
+.dr-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(128, 128, 128, 0.25);
+  border-top-color: var(--verse-theme-active-bg, #3d803b);
+  border-radius: 50%;
+  animation: dr-spin 0.75s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+
+@keyframes dr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Responsive tweaks ── */
+@media (max-width: 400px) {
+  .dr-nav-btn {
+    min-width: 68px;
+    font-size: 0.82rem;
+  }
+
+  .dr-reading-text {
+    font-size: 0.92rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   NOVENA SECTION  —  "Sala za Watakatifu" -> Sala / Novena
+   Appended block, styled the same way the daily-readings block was
+   appended. Theme variables only: 8 themes + dark mode + the seasonal
+   (Easter / Christmas / red) overrides must all render correctly.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Novena list rows (the "›" chevron replaces the accordion "▼") ── */
+#novenaList .novena-nav .toggle-icon {
+  font-weight: bold;
+  opacity: 0.7;
+}
+
+#novenaList .prayer-button {
+  white-space: normal;
+}
+
+/* ── Detail view header ── */
+.novena-detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1em;
+  padding: 1em;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#novenaBackBtn {
+  align-self: flex-start;
+}
+
+#novenaDetailTitle {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+/* ── Parts of a day: bold, separated, clearly visible ──
+   (NIA / MWONGOZO / SALA YA KUANZA / TAFAKARI / TUOMBE /
+    LITANIA / SALA YA MWISHO / SHUKRANI / REJEA ...)      */
+.novena-part-heading {
+  margin: 1.25em 0 0.4em;
+  padding: 0.25em 0 0.25em 0.7em;
+  border-left: 4px solid var(--verse-theme-active-bg, #3d803b);
+  font-size: 1.02rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  color: var(--text-color);
+}
+
+.novena-part-heading:first-child {
+  margin-top: 0;
+}
+
+#novenaDetailBody .content p {
+  margin: 0.6em 0;
+  line-height: 1.75;
+}
+
+#novenaDetailBody .content p.break:first-child {
+  margin-top: 0.25em;
+}
+
+/* ── Structural dividers (a heading with no body of its own) ── */
+.novena-divider {
+  border-left: 4px solid var(--verse-theme-active-bg, #3d803b);
+}
+
+.novena-divider-label {
+  margin: 0;
+  padding: 0.9em 1em;
+  font-weight: bold;
+  color: var(--text-color);
+  line-height: 1.4;
+}
+
+/* ── Long days (novenas 28 / 29) overflow the shared 4000px
+      accordion cap, so the detail view opts out of it ── */
+#novenaDetailBody .content.active {
+  max-height: none;
+}
+
+/* ── Daily readings: a prominent companion to the verse of the day ── */
+#daily-readings-section {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+#daily-readings-section .dr-header {
+  width: 100%;
+  min-height: 5.5rem;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border: 1px solid color-mix(in srgb, var(--verse-theme-active-bg) 20%, transparent);
+  border-left: 4px solid var(--verse-theme-active-bg);
+  border-radius: calc(var(--border-radius) * 0.8);
+  background: var(--verse-panel-bg);
+  color: var(--verse-panel-text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#daily-readings-section .dr-header:hover {
+  border-color: var(--verse-theme-active-bg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--verse-theme-active-bg) 15%, transparent);
+  transform: translateY(-1px);
+}
+
+#daily-readings-section .dr-header:focus-visible {
+  outline: 3px solid var(--verse-theme-active-bg);
+  outline-offset: 3px;
+}
+
+#daily-readings-section .dr-heading,
+#daily-readings-section .dr-header-side {
+  display: flex;
+  align-items: flex-start;
+}
+
+#daily-readings-section .dr-heading {
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+#daily-readings-section .dr-eyebrow {
+  color: var(--verse-theme-active-bg);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+#daily-readings-section .dr-title {
+  font-size: clamp(1.05rem, 4vw, 1.25rem);
+  line-height: 1.3;
+}
+
+#daily-readings-section .dr-summary {
+  color: var(--verse-panel-text);
+  font-size: 0.84rem;
+  opacity: 0.72;
+}
+
+#daily-readings-section .dr-header-side {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+#daily-readings-section .dr-header-date {
+  max-width: 8rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.15);
+  background: color-mix(in srgb, var(--verse-theme-active-bg) 12%, var(--verse-panel-bg));
+  color: var(--verse-panel-text);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+#daily-readings-section .dr-chevron {
+  color: var(--verse-theme-active-bg);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+#daily-readings-section .dr-panel {
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 480px) {
+  #daily-readings-section .dr-header {
+    padding: 0.8rem;
+    gap: 0.5rem;
+  }
+
+  #daily-readings-section .dr-header-side {
+    gap: 0.25rem;
+  }
+
+  #daily-readings-section .dr-header-date {
+    max-width: 6rem;
+    font-size: 0.68rem;
+  }
+}
